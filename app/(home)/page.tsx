@@ -143,7 +143,6 @@ export default function Home() {
           ></LogForm>
         </div>
         <div>
-          {JSON.stringify(logs)}
           <button onClick={calcTime}>Print avg time to console</button>
         </div>
         {/* Render boarding pass here */}
