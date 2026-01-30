@@ -24,7 +24,7 @@ export class FlightLogService {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve(this.initialData || []);
-      }, 2000);
+      }, 10);
     });
   }
 }

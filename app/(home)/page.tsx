@@ -13,6 +13,23 @@ const flightLogService = new FlightLogService();
 export default function Home() {
   const [logs, setLogs] = useState([]);
 
+  function findUniqePassenger(){
+    const uniqePassenger = []
+    logs.forEach((log) => {
+      if (!uniqePassenger.includes(log.passengerName)) {
+        uniqePassenger.push(log.passengerName);
+      }
+    })
+    return uniqePassenger
+  }
+
+  function calcTime() {
+    
+    const passenger = findUniqePassenger()
+    
+    
+  }
+
   const handleAddLog = useCallback(
     (log) => {
       console.log(log);
@@ -65,10 +82,14 @@ export default function Home() {
             onSubmit={handleAddLog}
           ></LogForm>
         </div>
+        <div>
+          {JSON.stringify(logs)}
+          <button onClick={calcTime}>Print avg time to console</button>
+        </div>
         {/* Render boarding pass here */}
-        {/* {[].map((_, i) => ( */}
-        {/*   <BoardingPassCard key={i} /> */}
-        {/* ))} */}
+        {/* {logs.map((_, i) => (
+           <BoardingPassCard key={i} /> 
+         ))} */}
       </main>
 
       <footer className={styles.footer}>
