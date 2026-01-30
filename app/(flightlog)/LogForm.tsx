@@ -12,6 +12,7 @@ function LogForm(props) {
   const [formData, setFormData] = useState(emptyForm);
 
   const handleSubmit = useCallback(() => {
+    
     onSubmit({ ...formData, type });
     setFormData(emptyForm);
   }, [formData, type, onSubmit]);

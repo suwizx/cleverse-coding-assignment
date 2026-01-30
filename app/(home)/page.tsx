@@ -15,20 +15,20 @@ export default function Home() {
 
   const handleAddLog = useCallback(
     (log) => {
-      logs.push(log);
-      setLogs(logs);
+      console.log(log);
+
+      // logs.push(log);
+      setLogs((logs) => [...logs, log]);
     },
-    [logs]
+    [logs],
   );
 
-   const fetch = async () => {
-     const data = await flightLogService.getLogs();
-     setLogs(data);
-   };
+  const fetch = async () => {
+    const data = await flightLogService.getLogs();
+    setLogs(data);
+  };
 
   useEffect(() => {
-   
-
     fetch();
   }, []);
 
