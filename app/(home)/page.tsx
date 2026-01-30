@@ -76,7 +76,18 @@ export default function Home() {
 
   function calcTime() {
     const root = findUniqeRoot();
-    console.log(root);
+    root.forEach((route) => {
+      if (route.startTime && route.endTime) {
+        const timeDiff = route.endTime - route.startTime; // in seconds
+        const hours = Math.floor(timeDiff / 3600);
+        const minutes = Math.floor((timeDiff % 3600) / 60);
+        const seconds = timeDiff % 60;
+
+        console.log(
+          `${route.from} to ${route.to} : ${hours} hour ${minutes} min ${seconds} sec`,
+        );
+      }
+    });
   }
 
   const handleAddLog = useCallback(
