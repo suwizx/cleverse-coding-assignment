@@ -6,13 +6,27 @@ const emptyForm = {
   timestamp: "",
 };
 
-function LogForm(props) {
+interface FormData {
+  passengerName: string;
+  airport: string;
+  timestamp: string;
+}
+
+interface LogEntry extends FormData {
+  type: string;
+}
+
+interface LogFormProps {
+  type: string;
+  onSubmit: (data: LogEntry) => void;
+}
+
+function LogForm(props: LogFormProps) {
   const { type, onSubmit } = props;
 
-  const [formData, setFormData] = useState(emptyForm);
+  const [formData, setFormData] = useState<FormData>(emptyForm);
 
   const handleSubmit = useCallback(() => {
-    
     onSubmit({ ...formData, type });
     setFormData(emptyForm);
   }, [formData, type, onSubmit]);
