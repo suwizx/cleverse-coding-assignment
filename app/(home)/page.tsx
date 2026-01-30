@@ -7,18 +7,16 @@ import { FlightLogService } from "../(flightlog)/fightlog.service";
 import LogCard from "../(flightlog)/LogCard";
 import LogForm from "../(flightlog)/LogForm";
 import BoardingPassCard from "../(boardingpass)/BoardingPassCard";
-import { calcTime } from "@/utils/passenger";
+import { calcTime, PassengerLog } from "@/utils/passenger";
 
 const flightLogService = new FlightLogService();
 
 export default function Home() {
-  const [logs, setLogs] = useState([]);
+  const [logs, setLogs] = useState<PassengerLog[]>([]);
 
   const handleAddLog = useCallback(
     (log) => {
       console.log(log);
-
-      // logs.push(log);
       setLogs((logs) => [...logs, log]);
     },
     [logs],

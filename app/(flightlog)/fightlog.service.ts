@@ -1,5 +1,7 @@
+import { PassengerLog } from "@/utils/passenger";
+
 export class FlightLogService {
-  initialData = [
+  initialData: PassengerLog[] = [
     {
       passengerName: "cherprang",
       airport: "bangkok",
@@ -20,7 +22,7 @@ export class FlightLogService {
     },
   ];
 
-  getLogs() {
+  getLogs()  {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve(this.initialData || []);
