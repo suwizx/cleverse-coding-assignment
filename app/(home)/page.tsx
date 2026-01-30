@@ -7,18 +7,12 @@ import { FlightLogService } from "../(flightlog)/fightlog.service";
 import LogCard from "../(flightlog)/LogCard";
 import LogForm from "../(flightlog)/LogForm";
 import BoardingPassCard from "../(boardingpass)/BoardingPassCard";
+import { calcTime } from "@/utils/passenger";
 
 const flightLogService = new FlightLogService();
 
 export default function Home() {
   const [logs, setLogs] = useState([]);
-
-
-
-  
-
-   
-  
 
   const handleAddLog = useCallback(
     (log) => {
@@ -73,7 +67,7 @@ export default function Home() {
           ></LogForm>
         </div>
         <div>
-          <button onClick={calcTime}>Print avg time to console</button>
+          <button onClick={() => {calcTime(logs)}}>Print avg time to console</button>
         </div>
         {/* Render boarding pass here */}
         {/* {logs.map((_, i) => (

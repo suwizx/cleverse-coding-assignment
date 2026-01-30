@@ -1,14 +1,14 @@
 export interface PassengerLog {
   passengerName: string,
   airport: string,
-  timestamp: Date,
+  timestamp: number,
   type: "arrival" | "departure"
 }
 
 interface PassengerStatus {
-  departure: Date | null;
+  departure: number | null;
   departureFrom: string | null;
-  arrival: Date | null;
+  arrival: number | null;
   arrivalFrom: string | null;
 }
 
@@ -16,8 +16,8 @@ interface Route {
   from: string;
   to: string;
   route: string;
-  startTime: Date | null;
-  endTime: Date | null;
+  startTime: number | null;
+  endTime: number | null;
 }
 
 function findUniqePassenger(passengerLogs: PassengerLog[]): string[] {
@@ -84,7 +84,7 @@ export function calcTime(passengerLogs: PassengerLog[]): void {
   const root = findUniqeRoot(passengerLogs);
   root.forEach((route) => {
     if (route.startTime && route.endTime) {
-      const timeDiff = (route.endTime.getTime() - route.startTime.getTime()) / 1000;
+      const timeDiff = (route.endTime - route.startTime);
       const hours = Math.floor(timeDiff / 3600);
       const minutes = Math.floor((timeDiff % 3600) / 60);
       const seconds = timeDiff % 60;
