@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, ChangeEvent } from "react";
 
 const emptyForm = {
   passengerName: "",
@@ -17,10 +17,10 @@ function LogForm(props) {
     setFormData(emptyForm);
   }, [formData, type, onSubmit]);
 
-  const handleChange = useCallback(({ target }) => {
+  const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
       ...prev,
-      [target.id]: target.value,
+      [event.target.id]: event.target.value,
     }));
   }, []);
 
