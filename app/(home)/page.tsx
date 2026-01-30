@@ -49,10 +49,34 @@ export default function Home() {
     return passengerStatus;
   }
 
-  function calcTime() {
-    const passengerStatusList = [];
-    
+  function findUniqeRoot() {
+    const formatedRoot = formatRoot();
+    const uniqueRoutes = [];
+    const routeSet = new Set();
 
+    Object.keys(formatedRoot).forEach((passenger) => {
+      const status = formatedRoot[passenger];
+      if (status.departureFrom && status.arrivalFrom) {
+        const route = `${status.departureFrom}-${status.arrivalFrom}`;
+        if (!routeSet.has(route)) {
+          routeSet.add(route);
+          uniqueRoutes.push({
+            from: status.departureFrom,
+            to: status.arrivalFrom,
+            route: route,
+            startTime: status.departure,
+            endTime: status.arrival,
+          });
+        }
+      }
+    });
+
+    return uniqueRoutes;
+  }
+
+  function calcTime() {
+    const root = findUniqeRoot();
+    console.log(root);
   }
 
   const handleAddLog = useCallback(
