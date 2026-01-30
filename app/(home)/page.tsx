@@ -13,21 +13,46 @@ const flightLogService = new FlightLogService();
 export default function Home() {
   const [logs, setLogs] = useState([]);
 
-  function findUniqePassenger(){
-    const uniqePassenger = []
+  function findUniqePassenger() {
+    const uniqePassenger = [];
     logs.forEach((log) => {
       if (!uniqePassenger.includes(log.passengerName)) {
         uniqePassenger.push(log.passengerName);
       }
-    })
-    return uniqePassenger
+    });
+    return uniqePassenger;
+  }
+
+  function formatRoot() {
+    const passengerStatus = {};
+    const passengers = findUniqePassenger();
+
+    passengers.forEach((passenger) => {
+      passengerStatus[passenger] = {
+        departure: null,
+        departureFrom: null,
+        arrival: null,
+        arrivalFrom: null,
+      };
+    });
+
+    logs.forEach((log) => {
+      if (log.type === "departure") {
+        passengerStatus[log.passengerName].departure = log.timestamp;
+        passengerStatus[log.passengerName].departureFrom = log.airport;
+      } else if (log.type === "arrival") {
+        passengerStatus[log.passengerName].arrival = log.timestamp;
+        passengerStatus[log.passengerName].arrivalFrom = log.airport;
+      }
+    });
+
+    return passengerStatus;
   }
 
   function calcTime() {
+    const passengerStatusList = [];
     
-    const passenger = findUniqePassenger()
-    
-    
+
   }
 
   const handleAddLog = useCallback(
